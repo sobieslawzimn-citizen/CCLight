@@ -1,0 +1,58 @@
+name: Build and Release Portable
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-test-pack:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore CClight.sln
+
+      - name: Build Release
+        run: dotnet build CClight.sln -c Release --no-restore -p:ContinuousIntegrationBuild=true -p:DebugType=none -p:DebugSymbols=false
+
+      - name: Run Unit Tests
+        run: dotnet test CClight.sln -c Release --no-build --verbosity normal
+
+      - name: Package Portable ZIP and SHA256
+        shell: powershell
+        run: |
+          $version = if ($env:GITHUB_REF_NAME -match '^v(\d+\.\d+\.\d+)') { $Matches[1] } else { "1.0.0" }
+          $outDir = "src\CClight\bin\Release\net462"
+          $staging = "dist\staging"
+          $zipName = "CCLight-v$version-portable.zip"
+          New-Item -ItemType Directory -Force -Path $staging, "$staging\rules", "$staging\Backups", "$staging\Logs", "dist" | Out-Null
+          Copy-Item "$outDir\CClight.exe" "$staging\CCLight.exe"
+          Copy-Item "rules\junk_rules.json" "$staging\rules\"
+          Copy-Item "README.md" "$staging\"
+          Copy-Item "LICENSE" "$staging\"
+          New-Item -ItemType File -Path "$staging\Backups\.gitkeep", "$staging\Logs\.gitkeep" -Force | Out-Null
+          Compress-Archive -Path "$staging\*" -DestinationPath "dist\$zipName" -Force
+          Remove-Item -Recurse -Force $staging
+
+          $zipHash = (Get-FileHash "dist\$zipName" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$zipHash  $zipName" | Set-Content -Path "dist\$zipName.sha256" -Encoding ASCII
+
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CCLight-portable
+          path: |
+            dist/*.zip
+            dist/*.sha256
