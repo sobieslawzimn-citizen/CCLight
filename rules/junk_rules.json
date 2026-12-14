@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "win_user_temp",
+      "tier": "basic",
+      "category": "Windows",
+      "name": "Pliki tymczasowe użytkownika (%TEMP%)",
+      "paths": [
+        "%TEMP%",
+        "%LOCALAPPDATA%\\Temp"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 24,
+      "enabledByDefault": true
+    },
+    {
+      "id": "win_system_temp",
+      "tier": "basic",
+      "category": "Windows",
+      "name": "Pliki tymczasowe systemu (%WINDIR%\\Temp)",
+      "paths": [
+        "%WINDIR%\\Temp"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 24,
+      "enabledByDefault": true
+    },
+    {
+      "id": "win_explorer_thumbnails",
+      "tier": "basic",
+      "category": "Windows",
+      "name": "Cache miniatur i ikon Eksploratora",
+      "paths": [
+        "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer"
+      ],
+      "includePatterns": [
+        "thumbcache_*.db",
+        "iconcache_*.db"
+      ],
+      "excludePatterns": [
+        "thumbcache_idx.db"
+      ],
+      "minAgeHours": 0,
+      "enabledByDefault": true
+    },
+    {
+      "id": "win_minidump",
+      "tier": "basic",
+      "category": "Windows",
+      "name": "Zrzuty awaryjne systemu (Minidump)",
+      "paths": [
+        "%WINDIR%\\Minidump"
+      ],
+      "includePatterns": [ "*.dmp" ],
+      "excludePatterns": [],
+      "minAgeHours": 0,
+      "enabledByDefault": true
+    },
+    {
+      "id": "win_logs",
+      "tier": "basic",
+      "category": "Windows",
+      "name": "Logi systemowe Windows (*.log, *.bak)",
+      "paths": [
+        "%WINDIR%\\Logs"
+      ],
+      "includePatterns": [
+        "*.log",
+        "*.bak"
+      ],
+      "excludePatterns": [],
+      "minAgeHours": 24,
+      "enabledByDefault": true
+    },
+    {
+      "id": "win_recycle_bin",
+      "tier": "basic",
+      "category": "Windows",
+      "name": "Kosz systemowy",
+      "paths": [],
+      "includePatterns": [],
+      "excludePatterns": [],
+      "minAgeHours": 0,
+      "enabledByDefault": false,
+      "isRecycleBin": true
+    },
+    {
+      "id": "browser_chrome_cache",
+      "tier": "basic",
+      "category": "Przeglądarki",
+      "name": "Google Chrome — Cache (bez haseł, historii i ciasteczek)",
+      "paths": [
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 0,
+      "enabledByDefault": true,
+      "processNames": [ "chrome" ]
+    },
+    {
+      "id": "browser_edge_cache",
+      "tier": "basic",
+      "category": "Przeglądarki",
+      "name": "Microsoft Edge — Cache (bez haseł, historii i ciasteczek)",
+      "paths": [
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 0,
+      "enabledByDefault": true,
+      "processNames": [ "msedge" ]
+    },
+    {
+      "id": "browser_firefox_cache",
+      "tier": "basic",
+      "category": "Przeglądarki",
+      "name": "Mozilla Firefox — Cache (bez haseł, historii i ciasteczek)",
+      "paths": [
+        "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 0,
+      "enabledByDefault": true,
+      "processNames": [ "firefox" ]
+    },
+    {
+      "id": "browser_brave_cache",
+      "tier": "basic",
+      "category": "Przeglądarki",
+      "name": "Brave — Cache (bez haseł, historii i ciasteczek)",
+      "paths": [
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+        "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 0,
+      "enabledByDefault": true,
+      "processNames": [ "brave" ]
+    },
+    {
+      "id": "interm_windows_update_cache",
+      "tier": "intermediate",
+      "category": "Windows (Zaawansowane)",
+      "name": "Cache usługi Windows Update (SoftwareDistribution\\Download)",
+      "paths": [
+        "%WINDIR%\\SoftwareDistribution\\Download"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 72,
+      "enabledByDefault": false
+    },
+    {
+      "id": "interm_delivery_optimization",
+      "tier": "intermediate",
+      "category": "Windows (Zaawansowane)",
+      "name": "Delivery Optimization Cache",
+      "paths": [
+        "%WINDIR%\\SoftwareDistribution\\DeliveryOptimization"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 72,
+      "enabledByDefault": false
+    },
+    {
+      "id": "interm_gpu_shader_cache",
+      "tier": "intermediate",
+      "category": "System (Zaawansowane)",
+      "name": "Pamięć podręczna shaderów DirectX / GPU",
+      "paths": [
+        "%LOCALAPPDATA%\\D3DSCache",
+        "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+        "%LOCALAPPDATA%\\AMD\\DxCache"
+      ],
+      "includePatterns": [ "*" ],
+      "excludePatterns": [],
+      "minAgeHours": 48,
+      "enabledByDefault": false
+    },
+    {
+      "id": "interm_old_installer_logs",
+      "tier": "intermediate",
+      "category": "System (Zaawansowane)",
+      "name": "Stare logi instalatorów (Panther, SetupAPI)",
+      "paths": [
+        "%WINDIR%\\Panther",
+        "%WINDIR%\\inf"
+      ],
+      "includePatterns": [
+        "*.log",
+        "setupapi.*.log"
+      ],
+      "excludePatterns": [],
+      "minAgeHours": 168,
+      "enabledByDefault": false
+    }
+  ]
+}

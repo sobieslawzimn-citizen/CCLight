@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="BgWindowBrush" Color="#18181B"/>
+    <SolidColorBrush x:Key="BgSurfaceBrush" Color="#27272A"/>
+    <SolidColorBrush x:Key="BgSubtleBrush" Color="#3F3F46"/>
+    <SolidColorBrush x:Key="BgHoverBrush" Color="#323236"/>
+    <SolidColorBrush x:Key="BorderBrushMain" Color="#3F3F46"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F4F4F5"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#D4D4D8"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#A1A1AA"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#E4E4E7"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#18181B"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="#DC2626"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="#B91C1C"/>
+    <SolidColorBrush x:Key="DangerForegroundBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="PillActiveBgBrush" Color="#F4F4F5"/>
+    <SolidColorBrush x:Key="PillActiveFgBrush" Color="#18181B"/>
+    <SolidColorBrush x:Key="BadgeBgBrush" Color="#27272A"/>
+    <SolidColorBrush x:Key="RowAltBrush" Color="#222225"/>
+    <SolidColorBrush x:Key="SelectionBgBrush" Color="#3F3F46"/>
+</ResourceDictionary>
