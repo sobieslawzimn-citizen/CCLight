@@ -1,0 +1,28 @@
+# Runtime & user data directories
+Backups/
+Logs/
+exclusions.json
+
+# Build, packaging & staging outputs
+bin/
+obj/
+build/
+dist/
+_github_ready/
+__pycache__/
+TestResults/
+
+# Compiled binaries & release archives
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+
+# Local signing certificates & IDE user files
+*.pfx
+*.cer
+*.user
+*.suo
+*.vs/
+.vs/
