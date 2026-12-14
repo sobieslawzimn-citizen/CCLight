@@ -1,5 +1,9 @@
 # CCLight
 
+[![POBIERZ / DOWNLOAD](https://img.shields.io/badge/POBIERZ_%2F_DOWNLOAD-CCLight_v1.0.0_Portable_(ZIP)-2ea44f?style=for-the-badge)](https://github.com/sobieslawzimn-citizen/CCLight/releases/download/v1.0.0/CCLight-v1.0.0-portable.zip)
+
+> **Bezpośrednie pobieranie (Windows):** kliknij zielony przycisk powyżej lub przejdź do sekcji [Wszystkie wydania (Releases)](https://github.com/sobieslawzimn-citizen/CCLight/releases/latest).
+
 **CCLight** to lekka, otwartoźródłowa i w pełni przenośna (Portable) aplikacja desktopowa dla systemu Windows (8.0, 8.1, 10, 11), łącząca wyłącznie dwie funkcje:
 1. **Czyszczenie plików-śmieci (Junk Files)** w oparciu o edytowalny zestaw reguł `rules/junk_rules.json`.
 2. **Bezpieczne czyszczenie rejestru (Safe Registry Cleaner)** z obowiązkowym automatycznym backupem `.reg` przed każdą zmianą.
